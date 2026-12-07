@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardik Raval – Small Steps, Big Dreams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS: a drafting-table "blueprint" world. Dark = blueprint, light = paper with blue ink ===== */
+:root{
+  --bg:#0d2766; --bg2:#12337f; --line:rgba(160,200,255,.22); --line2:rgba(160,200,255,.5);
+  --ink:#eaf2ff; --mute:#a9c1ee; --accent:#ff7a3c; --accent-ink:#1a1206; --card:rgba(255,255,255,.05);
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif; --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f1f4fb;--bg2:#e2e9f7;--line:rgba(20,50,140,.16);--line2:rgba(20,50,140,.45);--ink:#0e2260;--mute:#44588f;--accent:#e8561a;--accent-ink:#fff;--card:rgba(20,50,140,.05);color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#f1f4fb;--bg2:#e2e9f7;--line:rgba(20,50,140,.16);--line2:rgba(20,50,140,.45);--ink:#0e2260;--mute:#44588f;--accent:#e8561a;--accent-ink:#fff;--card:rgba(20,50,140,.05);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d2766;--bg2:#12337f;--line:rgba(160,200,255,.22);--line2:rgba(160,200,255,.5);--ink:#eaf2ff;--mute:#a9c1ee;--accent:#ff7a3c;--accent-ink:#1a1206;--card:rgba(255,255,255,.05);color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth;height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body);overflow-x:hidden;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:800}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,6vw,6rem);max-width:1300px;margin:0 auto}
+.sub{color:var(--mute);margin-top:1rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 1rem var(--body);padding:.85rem 1.5rem;border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+
+/* ===== LOADER: a plan being drafted ===== */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+.draft{width:min(86vw,420px)}
+.draft svg{width:100%;overflow:visible}
+.draft path,.draft circle,.draft rect{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600);animation:draw 2.4s ease forwards}
+.draft .o{stroke:var(--accent)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bar{height:4px;background:var(--line);margin-top:1.6rem;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.draft small{display:flex;justify-content:space-between;color:var(--mute);margin-top:.6rem;font-size:.9rem}
+
+/* ===== CURSOR ===== */
+#cur,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:8px;height:8px;background:var(--accent)}
+#ring{width:38px;height:38px;border:1.5px solid var(--accent);transition:width .25s,height .25s,background .25s}
+#ring.hot{width:70px;height:70px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@media (hover:none),(pointer:coarse){#cur,#ring{display:none}}
+@media (hover:hover) and (pointer:fine){body,a,button,input,textarea{cursor:none}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(.9rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,3rem) .9rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(var(--bg),transparent)}
+.logo{font:800 1.3rem var(--display);text-decoration:none}
+.links{display:flex;gap:.3rem;align-items:center}
+.links a{text-decoration:none;padding:.4rem .9rem;border-radius:99px;font-weight:500;color:var(--mute);transition:.25s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+#theme,#menu{background:none;border:1px solid var(--line2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.1rem}
+#menu{display:none}
+@media(max-width:860px){
+  #menu{display:block}
+  .links{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:1rem;font-size:1.6rem;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+  .links.open{transform:none}.links a{font:800 2rem var(--display)}
+}
+#rail{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:60}
+
+/* ===== HOME ===== */
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:7rem}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.hello{color:var(--mute);font-size:1.1rem;margin-bottom:1rem}
+.name{font-size:clamp(3.4rem,15vw,11.5rem);font-weight:800;display:flex;flex-direction:column;line-height:.9}
+.name span{display:inline-block;transition:transform .15s,color .15s,font-variation-settings .15s;will-change:transform}
+.name span.near{color:var(--accent)}
+.dim{display:flex;align-items:center;gap:.8rem;margin:1.4rem 0;color:var(--mute);font-size:.95rem}
+.dim::before,.dim::after{content:"";height:1px;flex:1;max-width:160px;background:var(--line2)}
+.tag{font:500 clamp(1.3rem,3.4vw,2.2rem) var(--display);min-height:1.3em}
+.tag b{color:var(--accent);font-weight:inherit;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.hint{position:absolute;bottom:1.5rem;right:clamp(1.2rem,6vw,6rem);color:var(--mute);font-size:.9rem}
+@media(max-width:600px){.hint{display:none}}
+
+/* ===== ABOUT ===== */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.about p:first-child{font:500 clamp(1.3rem,2.6vw,1.8rem)/1.4 var(--display);max-width:none}
+.facts{border:1px solid var(--line2);border-radius:18px;padding:1.4rem;background:var(--card)}
+.facts button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 1.05rem var(--body);padding:.9rem 0;position:relative}
+.facts button:last-child{border:0}
+.facts button em{display:block;font-style:normal;color:var(--mute);font-size:.95rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s,margin .4s}
+.facts button.open em{max-height:6em;opacity:1;margin-top:.4rem}
+.facts button::after{content:"+";position:absolute;right:0;top:.9rem;color:var(--accent);transition:transform .3s}
+.facts button.open::after{transform:rotate(45deg)}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* ===== INTERESTS: expanding accordion strips ===== */
+.strips{display:flex;gap:.8rem;margin-top:2.5rem;height:420px}
+.strip{flex:1;border:1px solid var(--line2);border-radius:20px;background:var(--card);padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.7,0,.2,1),background .4s;position:relative;text-align:left;color:var(--ink);font:inherit}
+.strip.on{flex:4;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.strip h3{writing-mode:vertical-rl;font-size:1.7rem;transition:.4s}
+.strip.on h3{writing-mode:horizontal-tb;font-size:clamp(1.8rem,4vw,3rem)}
+.strip p{opacity:0;transition:opacity .4s .15s;margin:0;max-width:36ch}
+.strip.on p{opacity:1}
+.strip svg{width:54px;height:54px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.strips{flex-direction:column;height:auto}.strip{flex:none;min-height:84px}.strip.on{min-height:260px}.strip h3,.strip.on h3{writing-mode:horizontal-tb}.strip svg{display:none}}
+
+/* ===== PROJECTS ===== */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0}
+.filters button{background:none;border:1px solid var(--line2);color:var(--ink);border-radius:99px;padding:.5rem 1.1rem;font:500 .95rem var(--body);transition:.25s}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.card{border:1px solid var(--line2);border-radius:20px;background:var(--card);padding:1.4rem;color:var(--ink);text-align:left;font:inherit;transition:transform .2s,opacity .4s,border-color .3s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card:hover{border-color:var(--accent)}
+.card.hide{display:none}
+.card .pic{height:130px;margin-bottom:1rem;border-bottom:1px dashed var(--line2)}
+.card .pic svg{width:100%;height:100%;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card .pic .o{stroke:var(--accent)}
+.card p{color:var(--mute);margin:.5rem 0 1rem;font-size:1rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:.82rem;border:1px solid var(--line2);border-radius:99px;padding:.1rem .7rem}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(5,15,50,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;padding:1rem}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{background:var(--bg);border:2px solid var(--accent);border-radius:24px;max-width:560px;width:100%;padding:2rem;transform:scale(.9) translateY(30px);transition:transform .4s cubic-bezier(.2,1.2,.4,1);max-height:90svh;overflow:auto}
+.modal.open .sheet{transform:none}
+.sheet ul{padding-left:1.2rem;color:var(--mute)}
+.sheet .btn{margin-top:1rem}
+
+/* ===== SKILLS: LED meters ===== */
+.tabs{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:4px;margin:2rem 0 1.5rem}
+.tabs button{background:none;border:0;color:var(--ink);padding:.6rem 1.4rem;border-radius:99px;font:600 1rem var(--body);transition:.3s}
+.tabs button.on{background:var(--accent);color:var(--accent-ink)}
+.skill{display:grid;grid-template-columns:150px 1fr 56px;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.leds{display:flex;gap:5px}
+.leds i{flex:1;height:22px;border-radius:5px;border:1px solid var(--line2);transition:background .25s,box-shadow .25s}
+.leds i.lit{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent)}
+.skill b{font-family:var(--display);font-size:1.2rem;text-align:right}
+.skill:hover span{color:var(--accent)}
+.note{color:var(--mute);margin-top:1.2rem;font-size:.95rem}
+@media(max-width:600px){.skill{grid-template-columns:1fr 44px}.skill .leds{grid-column:1/-1;order:3}}
+
+/* ===== GOALS ===== */
+.road{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;margin-top:2.5rem}
+.steps{position:relative;display:flex;flex-direction:column;gap:.8rem}
+.steps::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:2px;background:var(--line2)}
+.step{display:flex;gap:1rem;align-items:center;background:none;border:0;color:var(--ink);text-align:left;font:600 1.15rem var(--body);padding:.4rem 0;position:relative}
+.step i{width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);display:grid;place-items:center;font:800 1rem var(--display);font-style:normal;flex:none;transition:.3s}
+.step.on i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.15)}
+.panel{border:1px solid var(--line2);border-radius:22px;padding:2rem;background:var(--card);min-height:260px}
+.panel h3{font-size:2rem;margin-bottom:1rem}
+.panel p{color:var(--mute)}
+.panel.swap{animation:swap .5s}
+@keyframes swap{from{opacity:0;transform:translateX(24px)}}
+@media(max-width:800px){.road{grid-template-columns:1fr}}
+
+/* ===== CONTACT ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+form{display:flex;flex-direction:column;gap:1rem}
+label{font-weight:600;font-size:.95rem}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:.9rem 1rem;color:var(--ink);font:inherit;margin-top:.4rem;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+textarea{min-height:140px;resize:vertical}
+.signal{border:1px solid var(--line2);border-radius:22px;display:grid;place-items:center;min-height:300px;background:var(--card);position:relative;overflow:hidden}
+.signal svg{width:70%;max-width:280px}
+.signal .w{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:.25;transition:opacity .3s}
+.signal.go .w{animation:wave 1.2s ease-out forwards}
+.signal.go .w:nth-child(2){animation-delay:.2s}.signal.go .w:nth-child(3){animation-delay:.4s}
+@keyframes wave{0%{opacity:.1}40%{opacity:1}100%{opacity:.25}}
+.signal p{position:absolute;bottom:1rem;left:1.2rem;right:1.2rem;margin:0;text-align:center;color:var(--mute);max-width:none}
+footer{text-align:center;color:var(--mute);padding:3rem 1rem calc(3rem + env(safe-area-inset-bottom,0px));font-size:.95rem}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+
+/* ===== SCROLL REVEAL (one clean wipe for headings, soft rise for the rest) ===== */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+h2.rv{transform:none;clip-path:inset(0 100% 0 0);opacity:1;transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+h2.rv.in{clip-path:inset(0 -5% 0 0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}h2.rv{clip-path:none}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-label="Loading">
+  <div class="draft">
+    <svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect x="10" y="30" width="150" height="120" rx="8" style="--l:540"/>
+      <circle cx="60" cy="80" r="16" class="o" style="--l:110"/><circle cx="110" cy="80" r="16" class="o" style="--l:110"/>
+      <path d="M30 120h110" style="--l:110"/><path d="M160 90h60l20-40h60" style="--l:260"/>
+      <path d="M240 50l30 30 30-30 30 30" class="o" style="--l:200"/><path d="M220 150h170M220 170h110" style="--l:260"/>
+    </svg>
+    <div class="bar"><i id="pbar"></i></div>
+    <small><span id="ptxt">Drafting the plan…</span><span id="ppct">0%</span></small>
+  </div>
+</div>
+
+<div id="rail"></div><div id="cur"></div><div id="ring"></div><canvas id="bg"></canvas>
+
+<nav>
+  <a class="logo" href="#home" data-h>Hardik Raval</a>
+  <div class="links" id="links">
+    <a href="#home" data-h>Home</a><a href="#about" data-h>About</a><a href="#interests" data-h>Interests</a>
+    <a href="#projects" data-h>Projects</a><a href="#skills" data-h>Skills</a><a href="#goals" data-h>Goals</a><a href="#contact" data-h>Contact</a>
+  </div>
+  <div style="display:flex;gap:.5rem">
+    <button id="theme" aria-label="Switch between blueprint and paper theme" data-h>◐</button>
+    <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <p class="hello">Hi, I’m</p>
+  <h1 class="name" id="name" aria-label="Hardik Raval"></h1>
+  <div class="dim"><span>student · maker · tinkerer</span></div>
+  <div class="tag"><span id="tag"></span><b>|</b></div>
+  <div class="cta">
+    <a class="btn" href="#projects" data-h>See what I’ve built</a>
+    <a class="btn ghost" href="#contact" data-h>Say hello</a>
+  </div>
+  <span class="hint">Move your cursor over my name</span>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="rv">About me</h2>
+  <div class="about">
+    <div class="rv">
+      <p>I’m a student who can’t leave a gadget alone until I understand what’s inside it.</p>
+      <p>I love learning new things, and most of my learning happens with my hands: wiring an Arduino, debugging a few lines of code, or shaping an idea in 3D before it becomes real. Curiosity is my starting point, creativity is how I solve problems, and technology is the toolbox that lets me turn imagination into something that moves, blinks, or runs.</p>
+      <p>Every experiment teaches me something, even the ones that don’t work the first time. Especially those.</p>
+    </div>
+    <div class="facts rv" id="facts">
+      <button>What drives me<em>The moment something I built finally works after many failed tries.</em></button>
+      <button>How I learn<em>By taking things apart, testing ideas, and asking “what if?” a lot.</em></button>
+      <button>What I enjoy most<em>Mixing code, electronics and design into one creative experiment.</em></button>
+      <button>My mindset<em>Small steps every day add up to big things.</em></button>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <h2 class="rv">My interests</h2>
+  <p class="sub rv">Tap a panel to open it.</p>
+  <div class="strips rv" id="strips"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="rv">My projects</h2>
+  <div class="filters rv" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="rv">My skills</h2>
+  <div class="tabs rv" id="tabs" role="tablist"><button class="on" data-t="tech">Technical</button><button data-t="creative">Creative</button></div>
+  <div id="skillList" class="rv"></div>
+  <p class="note">Click a skill to light it up again. The more LEDs, the more comfortable I am. I’m still learning all of them.</p>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <h2 class="rv">My goals</h2>
+  <div class="road rv">
+    <div class="steps" id="steps"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="rv">Let’s connect</h2>
+  <p class="sub rv">Have an idea, a project, or a question? Send me a signal.</p>
+  <div class="contact rv">
+    <form id="form">
+      <label>Your name<input id="fn" required autocomplete="name"></label>
+      <label>Your message<textarea id="fm" required placeholder="Tell me what you’re thinking about…"></textarea></label>
+      <button class="btn" type="submit" data-h>Transmit message</button>
+    </form>
+    <div class="signal" id="signal">
+      <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="90" r="7" fill="var(--accent)"/>
+        <path class="w" d="M70 70a42 42 0 0 1 60 0"/><path class="w" d="M50 50a70 70 0 0 1 100 0"/><path class="w" d="M30 30a98 98 0 0 1 140 0"/></svg>
+      <p id="status" role="status">Waiting for a message…</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Small Steps, Big Dreams. Designed and built by Hardik Raval.</footer>
+
+<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+
+<script>
+/* ===== DATA (edit freely) ===== */
+const EMAIL = ""; // Put your email here to make “Transmit” open your mail app. Left empty, it copies the message instead.
+const icons = {
+  code:'<svg viewBox="0 0 48 48"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 9l-6 30"/></svg>',
+  robot:'<svg viewBox="0 0 48 48"><rect x="10" y="16" width="28" height="22" rx="5"/><path d="M24 16V8M19 26v2M29 26v2M16 44v-6M32 44v-6"/><circle cx="24" cy="6" r="2"/></svg>',
+  chip:'<svg viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20" rx="3"/><path d="M19 6v8M29 6v8M19 34v8M29 34v8M6 19h8M6 29h8M34 19h8M34 29h8"/></svg>',
+  board:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="16" cy="24" r="5"/><circle cx="28" cy="24" r="5"/><path d="M36 17v14"/></svg>',
+  cube:'<svg viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg>'
+};
+const interests = [
+ {t:"Coding",i:"code",d:"Writing instructions that turn into websites, games and tools. I like the moment a bug finally disappears."},
+ {t:"Robotics",i:"robot",d:"Building machines that sense and move. Robots combine everything I love in one project."},
+ {t:"Electronics",i:"chip",d:"Learning how circuits, sensors and tiny components work together to bring ideas to life."},
+ {t:"Arduino",i:"board",d:"My favourite playground for experiments: LEDs, sensors, motors and plenty of trial and error."},
+ {t:"3D designing",i:"cube",d:"Shaping ideas in 3D space, from simple parts to creative inventions I can imagine and refine."}
+];
+const projects = [
+ {n:"Line-Following Robot",c:"Robots",tags:["Arduino","Sensors"],d:"A small robot that reads a dark line with infrared sensors and steers itself along the path.",pts:["Reads IR sensors to find the line","Adjusts two motors to stay on track","Great for learning feedback and control"],g:'<path d="M20 90h160" /><rect x="60" y="45" width="80" height="35" rx="8"/><circle cx="78" cy="88" r="9" class="o"/><circle cx="122" cy="88" r="9" class="o"/><path d="M100 45V25"/>'},
+ {n:"Obstacle-Avoiding Car",c:"Robots",tags:["Arduino","Ultrasonic"],d:"A car that measures the distance ahead with an ultrasonic sensor and turns away before it bumps.",pts:["Ultrasonic distance sensing","Simple decision-making in code","A first step towards autonomous machines"],g:'<rect x="30" y="60" width="70" height="30" rx="8"/><circle cx="48" cy="95" r="8" class="o"/><circle cx="84" cy="95" r="8" class="o"/><path d="M110 55q25 15 0 35M125 45q40 25 0 55" class="o"/>'},
+ {n:"LED Light Show",c:"Arduino",tags:["Arduino","LEDs"],d:"A set of LEDs that blink, fade and chase in patterns I design in code.",pts:["PWM fading and timed sequences","Buttons that change the pattern","Perfect for testing creative ideas"],g:'<path d="M20 100h160"/><circle cx="45" cy="70" r="14"/><circle cx="85" cy="70" r="14" class="o"/><circle cx="125" cy="70" r="14"/><circle cx="165" cy="70" r="14" class="o"/><path d="M45 84v16M85 84v16M125 84v16M165 84v16"/>'},
+ {n:"Smart Temperature Monitor",c:"Arduino",tags:["Arduino","Sensors"],d:"A sensor project that measures the temperature and shows live readings on a display.",pts:["Reads a temperature sensor","Shows values on a screen","Teaches how real-world data becomes numbers"],g:'<rect x="85" y="20" width="30" height="70" rx="15"/><circle cx="100" cy="100" r="16" class="o"/><path d="M100 40v50" class="o"/><path d="M130 35h20M130 55h20M130 75h20"/>'},
+ {n:"Interactive Websites",c:"Web",tags:["HTML","CSS","JavaScript"],d:"Experiments in making pages that react: animations, games and tools, including this portfolio.",pts:["HTML, CSS and JavaScript","Animation and interaction design","Built to work on phones and computers"],g:'<rect x="25" y="25" width="150" height="90" rx="10"/><path d="M25 48h150"/><circle cx="40" cy="36" r="3" class="o"/><path d="M60 75l-15 12 15 12M140 75l15 12-15 12M112 70l-24 34" class="o"/>'},
+ {n:"3D Printed Inventions",c:"3D",tags:["3D design","Creativity"],d:"Original parts and holders designed in 3D: small inventions that solve everyday problems.",pts:["Design in 3D, then refine","Measure, test and improve","Turn ideas into real objects"],g:'<path d="M100 20l55 30v50l-55 30-55-30V50z"/><path d="M45 50l55 30 55-30M100 80v50" class="o"/>'}
+];
+const skills = {
+ tech:[["HTML & CSS",8],["JavaScript",6],["Arduino",8],["Electronics",7],["Robotics",6],["Problem solving",8]],
+ creative:[["3D designing",7],["Creative thinking",9],["Experimenting",9],["Design sense",7],["Curiosity",10],["Never giving up",9]]
+};
+const goals = [
+ {t:"Keep learning",d:"Learn something new every week: a language, a sensor, a design tool. Curiosity is the engine behind everything else."},
+ {t:"Build bigger",d:"Move from small experiments to larger robots and smarter electronics that combine code, hardware and 3D design."},
+ {t:"Share and inspire",d:"Show others that you can start with simple tools. If I can build it, so can anyone who tries."},
+ {t:"Become an innovative creator",d:"My dream is to invent useful, creative technology that makes life easier and more fun. It all starts with small steps."}
+];
+
+/* ===== HELPERS ===== */
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ===== LOADER ===== */
+(function(){
+  const bar=$('#pbar'),pct=$('#ppct'),txt=$('#ptxt'),msgs=['Drafting the plan…','Wiring the circuits…','Powering up…','Ready.'];
+  let p=0;
+  const t=setInterval(()=>{
+    p=Math.min(100,p+Math.random()*9+3);
+    bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';txt.textContent=msgs[Math.min(3,Math.floor(p/28))];
+    if(p>=100){clearInterval(t);setTimeout(()=>{$('#loader').classList.add('done');intro();},350)}
+  },110);
+})();
+
+/* ===== HERO: name made of reactive letters + typewriter tagline ===== */
+function buildName(){
+  const el=$('#name');
+  ['Hardik','Raval'].forEach(w=>{
+    const row=document.createElement('div');row.setAttribute('aria-hidden','true');
+    [...w].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;row.appendChild(s)});
+    el.appendChild(row);
+  });
+}
+buildName();
+const letters=$$('#name span');
+addEventListener('pointermove',e=>{
+  letters.forEach(s=>{
+    const r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),k=Math.max(0,1-d/220);
+    s.style.transform=`translate(${-dx*k*.12}px,${-dy*k*.12}px) scale(${1+k*.18})`;
+    s.classList.toggle('near',k>.55);
+  });
+});
+function intro(){
+  letters.forEach((s,i)=>{if(!reduce)s.animate([{transform:'translateY(110%) rotate(8deg)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:i*70,easing:'cubic-bezier(.2,1,.3,1)',fill:'backwards'})});
+  const text="Small Steps, Big Dreams.",out=$('#tag');let i=0;
+  setTimeout(function typ(){out.textContent=text.slice(0,++i);if(i<text.length)setTimeout(typ,reduce?0:70)},700);
+}
+
+/* ===== BACKGROUND: floating circuit nodes that connect and chase the cursor ===== */
+(function(){
+  const c=$('#bg'),x=c.getContext('2d');let w,h,pts=[],m={x:-999,y:-999};
+  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.min(60,Math.floor(w*h/22000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+  size();addEventListener('resize',size);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+  (function loop(){
+    x.clearRect(0,0,w,h);
+    const st=getComputedStyle(document.documentElement),col=st.getPropertyValue('--line2').trim()||'#8af',acc=st.getPropertyValue('--accent').trim()||'#f73';
+    pts.forEach((p,i)=>{
+      if(!reduce){p.x+=p.vx;p.y+=p.vy}
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      x.fillStyle=col;x.fillRect(p.x-2,p.y-2,4,4);
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle=col;x.globalAlpha=1-d/130;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x,q.y);x.lineTo(q.x,q.y);x.stroke();x.globalAlpha=1}}
+      const dm=Math.hypot(p.x-m.x,p.y-m.y);if(dm<170){x.strokeStyle=acc;x.globalAlpha=1-dm/170;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke();x.globalAlpha=1}
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ===== CUSTOM CURSOR ===== */
+(function(){
+  const dot=$('#cur'),ring=$('#ring');let mx=0,my=0,rx=0,ry=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+  (function f(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(f)})();
+  document.addEventListener('pointerover',e=>{ring.classList.toggle('hot',!!e.target.closest('a,button,.card,.strip,.skill,input,textarea'))});
+})();
+
+/* ===== NAV: theme, mobile menu, scroll progress, active link ===== */
+$('#theme').onclick=()=>{
+  const r=document.documentElement,isDark=r.dataset.theme?r.dataset.theme==='dark':!matchMedia('(prefers-color-scheme:light)').matches;
+  r.dataset.theme=isDark?'light':'dark';
+};
+const links=$('#links'),menu=$('#menu');
+menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'✕':'☰'};
+$$('#links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.textContent='☰'}));
+addEventListener('scroll',()=>{$('#rail').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section').forEach(s=>navIO.observe(s));
+
+/* ===== REVEAL ON SCROLL ===== */
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>rvIO.observe(el));
+
+/* ===== ABOUT: expandable facts ===== */
+$$('#facts button').forEach(b=>b.onclick=()=>{const o=b.classList.contains('open');$$('#facts button').forEach(x=>x.classList.remove('open'));if(!o)b.classList.add('open')});
+
+/* ===== INTERESTS: expanding strips ===== */
+const strips=$('#strips');
+interests.forEach((it,i)=>{
+  const b=document.createElement('button');b.className='strip'+(i===0?' on':'');
+  b.innerHTML=`${icons[it.i]}<div><h3>${it.t}</h3><p>${it.d}</p></div>`;
+  b.onclick=()=>{$$('.strip').forEach(s=>s.classList.remove('on'));b.classList.add('on')};
+  b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches){$$('.strip').forEach(s=>s.classList.remove('on'));b.classList.add('on')}};
+  strips.appendChild(b);
+});
+
+/* ===== PROJECTS: filter, 3D tilt, detail modal ===== */
+const cats=['All',...new Set(projects.map(p=>p.c))],grid=$('#grid'),fl=$('#filters');
+cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';
+  b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.card').forEach(cd=>cd.classList.toggle('hide',c!=='All'&&cd.dataset.c!==c))};fl.appendChild(b)});
+projects.forEach((p,i)=>{
+  const c=document.createElement('button');c.className='card rv';c.dataset.c=p.c;c.style.transitionDelay=(i%3)*80+'ms';
+  c.innerHTML=`<div class="pic"><svg viewBox="0 0 200 130">${p.g}</svg></div><h3>${p.n}</h3><p>${p.d}</p><div class="chips">${p.tags.map(t=>`<i>${t}</i>`).join('')}</div>`;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+  c.onclick=()=>openModal(p);grid.appendChild(c);
+});
+const modal=$('#modal'),sheet=$('#sheet');
+function openModal(p){
+  sheet.innerHTML=`<h3>${p.n}</h3><p class="sub">${p.c} project</p><p>${p.d}</p><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.tags.map(t=>`<i>${t}</i>`).join('')}</div><button class="btn" id="close" data-h>Close</button>`;
+  modal.classList.add('open');$('#close').focus();$('#close').onclick=closeModal;
+}
+function closeModal(){modal.classList.remove('open')}
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ===== SKILLS: LED meters ===== */
+const sl=$('#skillList');let curTab='tech';
+function renderSkills(tab){
+  sl.innerHTML=skills[tab].map(([n,v])=>`<div class="skill" data-v="${v}"><span>${n}</span><div class="leds">${Array.from({length:10},()=>'<i></i>').join('')}</div><b>${v*10}%</b></div>`).join('');
+  $$('.skill').forEach(lightUp);
+}
+function lightUp(row){
+  const leds=$$('i',row),v=+row.dataset.v;leds.forEach(l=>l.classList.remove('lit'));
+  for(let i=0;i<v;i++)setTimeout(()=>leds[i].classList.add('lit'),i*70+(reduce?0:150));
+}
+sl.addEventListener('click',e=>{const r=e.target.closest('.skill');if(r)lightUp(r)});
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderSkills(b.dataset.t)});
+renderSkills('tech');
+
+/* ===== GOALS: clickable roadmap ===== */
+const steps=$('#steps'),panel=$('#panel');
+function showGoal(i){
+  $$('.step').forEach((s,j)=>s.classList.toggle('on',i===j));
+  panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+  panel.innerHTML=`<h3>${goals[i].t}</h3><p>${goals[i].d}</p>${i<goals.length-1?`<button class="btn ghost" id="nextG" data-h>Next goal</button>`:`<p><b>Small Steps, Big Dreams.</b></p>`}`;
+  const n=$('#nextG');if(n)n.onclick=()=>showGoal(i+1);
+}
+goals.forEach((g,i)=>{const b=document.createElement('button');b.className='step';b.innerHTML=`<i>${i+1}</i>${g.t}`;b.onclick=()=>showGoal(i);steps.appendChild(b)});
+showGoal(0);
+
+/* ===== CONTACT ===== */
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#fn').value.trim(),msg=$('#fm').value.trim(),text=`Hi Hardik, I’m ${name}.\n\n${msg}`,sig=$('#signal'),st=$('#status');
+  sig.classList.remove('go');void sig.offsetWidth;sig.classList.add('go');
+  if(EMAIL){location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Hello from '+name)}&body=${encodeURIComponent(text)}`;st.textContent='Signal sent. Your mail app should open.'}
+  else{
+    try{await navigator.clipboard.writeText(text);st.textContent='Message copied. Paste it wherever you’d like to send it.'}
+    catch(_){st.textContent='Signal sent. Copy your message from the box to share it.'}
+  }
+});
+
+watch();
+</script>
+</body>
+</html>
